@@ -21,15 +21,18 @@
       --text-secondary: #3b4b61;
       --text-muted: #5c6c82;
 
-      /* Signature Deep Oxford Navy */
+      /* Signature Deep Oxford Navy + Subtle Brushed Gold Inner Frame (Strike Freedom / Kuuga) */
       --navy: #0b2140;
       --navy-hover: #12315c;
       --navy-ink: #0f2c54;
       --navy-soft: rgba(11, 33, 64, 0.06);
+      --gold: #a88435;
+      --gold-soft: rgba(168, 132, 53, 0.28);
+      --gold-hairline: rgba(201, 164, 73, 0.45);
 
       /* Dossier card stays Deep Navy in light mode as the hero visual moment */
-      --dossier-bg: #0b1e38;
-      --dossier-surface: #11294a;
+      --dossier-bg: #08182e;
+      --dossier-surface: #0f2442;
       --dossier-border: rgba(226, 236, 249, 0.14);
       --dossier-text: #eef3fa;
       --dossier-secondary: #b7c8df;
@@ -56,6 +59,9 @@
       --navy-hover: #ffffff;
       --navy-ink: #8cb7eb;
       --navy-soft: rgba(140, 183, 235, 0.10);
+      --gold: #cfa952;
+      --gold-soft: rgba(207, 169, 82, 0.30);
+      --gold-hairline: rgba(207, 169, 82, 0.42);
 
       --dossier-bg: #0f213b;
       --dossier-surface: #162d4e;
@@ -129,6 +135,7 @@
       width: 3px;
       height: 16px;
       background: var(--navy);
+      border-bottom: 4px solid var(--gold);
       border-radius: 1px;
       display: inline-block;
     }
@@ -268,11 +275,37 @@
 
     /* Deep Navy Engineering Dossier Card (Hero Visual Moment) */
     .dossier {
-      background: var(--dossier-bg);
+      position: relative;
+      background-color: var(--dossier-bg);
+      background-image:
+        linear-gradient(to right, rgba(226, 236, 249, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 236, 249, 0.035) 1px, transparent 1px);
+      background-size: 24px 24px;
       color: var(--dossier-text);
       border: 1px solid var(--dossier-border);
-      border-radius: 14px;
+      border-top: 2px solid var(--gold);
+      border-radius: 12px;
       padding: 24px;
+    }
+    .dossier::before,
+    .dossier::after {
+      content: "";
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      pointer-events: none;
+    }
+    .dossier::before {
+      bottom: 8px;
+      left: 8px;
+      border-left: 1px solid var(--gold-hairline);
+      border-bottom: 1px solid var(--gold-hairline);
+    }
+    .dossier::after {
+      bottom: 8px;
+      right: 8px;
+      border-right: 1px solid var(--gold-hairline);
+      border-bottom: 1px solid var(--gold-hairline);
     }
     .dossier-head {
       display: flex;
@@ -290,7 +323,7 @@
     .dossier-code {
       font-family: var(--mono);
       font-size: 12px;
-      color: var(--dossier-muted);
+      color: var(--gold);
     }
     .dossier-rows {
       display: flex;
@@ -430,14 +463,14 @@
     .project-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-left: 2px solid var(--navy);
+      border-left: 2px solid var(--gold);
       border-radius: 12px;
       padding: 24px;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
-    [data-theme="dark"] .project-card { border-left-color: var(--navy-ink); }
+    [data-theme="dark"] .project-card { border-left-color: var(--gold); }
 
     .project-top {
       display: flex;
@@ -448,7 +481,7 @@
     .project-idx {
       font-family: var(--mono);
       font-size: 12px;
-      color: var(--navy-ink);
+      color: var(--gold);
     }
     .project-period {
       font-family: var(--mono);
