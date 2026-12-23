@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>William Lee (Him Ting) — Software Engineer</title>
+  <meta name="description" content="William Lee (Him Ting) — HKUST Computer Science undergraduate specializing in Backend Engineering, Systems Logic, Microservices, and Full-Stack Development." />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #192235;
+      --border: #25324a;
+      --text: #e6edf7;
+      --muted: #93a4be;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --success: #34d399;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Noto Sans TC", sans-serif;
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.10);
+      --success: #059669;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--success) 25%, transparent);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+    }
+    .nav-links a { color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .actions { display: flex; align-items: center; gap: 8px; }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .btn:hover { border-color: var(--accent); text-decoration: none; }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #04131c;
+    }
+    [data-theme="light"] .btn-primary { color: #ffffff; }
+
+    /* Hero */
+    .hero {
+      padding: 36px 0 28px;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 720px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-family: var(--mono);
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(28px, 4vw, 38px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      font-size: 16px;
+      color: var(--muted);
+      margin: 0 0 16px;
+      font-weight: 500;
+    }
+    .summary {
+      max-width: 640px;
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      min-width: 220px;
+      font-size: 13px;
+    }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .stat-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .stat-label { color: var(--muted); }
+    .stat-val { font-weight: 600; font-family: var(--mono); font-size: 12.5px; }
+
+    /* Sections */
+    section { padding: 30px 0 0; }
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    h2 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    h2::before {
+      content: "";
+      width: 4px;
+      height: 18px;
+      border-radius: 2px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    /* Filter Pills */
+    .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #04131c;
+    }
+    [data-theme="light"] .pill.active { color: #ffffff; }
+
+    /* Cards Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 720px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .card h3 { margin: 0; font-size: 15.5px; line-height: 1.35; }
+    .meta { font-size: 12.5px; color: var(--muted); }
+    .badge {
+      font-size: 11px;
+      font-family: var(--mono);
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .badge-accent {
+      color: var(--accent);
+      border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+      background: var(--accent-soft);
+    }
+    .bullets {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 13.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+    .tag {
+      font-size: 11.5px;
+      font-family: var(--mono);
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    /* Timeline */
+    .stack { display: flex; flex-direction: column; gap: 12px; }
+    .timeline-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .period {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Skills Table */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 720px) {
+      .skills-grid { grid-template-columns: 1fr; }
+    }
+    .skill-group-title {
+      font-size: 12.5px;
+      font-family: var(--mono);
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 0 0 6px;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Clean Print-to-PDF Resume Mode */
+    @media print {
+      @page { margin: 12mm; }
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        font-size: 11pt;
+      }
+      .topbar, .filters, .no-print { display: none !important; }
+      .container { padding: 0; max-width: 100%; }
+      .card, .stat-card {
+        background: #ffffff !important;
+        border: 1px solid #d1d5db !important;
+        break-inside: avoid;
+      }
+      .tag, .badge {
+        background: #f3f4f6 !important;
+        color: #111827 !important;
+        border: 1px solid #d1d5db !important;
+      }
+      .muted, .meta, .bullets, .summary, .period, .stat-label { color: #374151 !important; }
+      a { color: #0369a1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>William Lee</span>
+      </div>
+      <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+      </div>
+      <div class="actions">
+        <button class="btn" id="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">Light Mode</button>
+        <button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Hero -->
+    <header class="hero">
+      <div>
+        <div class="eyebrow">Open to Software Engineer Intern / Backend &amp; Full-Stack Roles</div>
+        <h1>William Lee <span style="font-weight:400; color:var(--muted); font-size:0.65em;">(Lee Him Ting)</span></h1>
+        <p class="subtitle">Computer Science Undergraduate @ HKUST · Backend, Systems &amp; Automation Engineering</p>
+        <p class="summary">
+          Software engineering student focused on <strong>backend architecture, microservices, systems logic, and production automation tooling</strong>. Experienced in taking software from requirements and system design to verified delivery — including Java Spring Boot services, full-stack payment/auth platforms, and Python/FFmpeg media pipelines.
+        </p>
+        <div class="contact-row">
+          <a class="btn btn-primary" href="https://github.com/BBBTing" target="_blank" rel="noopener">GitHub · BBBTing</a>
+          <button class="btn" id="copy-email-btn" onclick="copyEmail()">Copy Email · williamlee0715@gmail.com</button>
+          <a class="btn" href="mailto:williamlee0715@gmail.com">Send Email</a>
+        </div>
+      </div>
+
+      <aside class="stat-card">
+        <div class="stat-row">
+          <span class="stat-label">Location</span>
+          <span class="stat-val">Hong Kong</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">University</span>
+          <span class="stat-val">HKUST (CS)</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">IVE HDSE CGPA</span>
+          <span class="stat-val">3.9+ / 4.0</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Core Focus</span>
+          <span class="stat-val">Backend / Systems</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Languages</span>
+          <span class="stat-val">EN · 粵 · 普 · JP</span>
+        </div>
+      </aside>
+    </header>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="section-header">
+        <h2>Selected Engineering Projects</h2>
+        <div class="filters" id="project-filters">
+          <button class="pill active" data-cat="all">All (7)</button>
+          <button class="pill" data-cat="backend">Backend &amp; Systems</button>
+          <button class="pill" data-cat="fullstack">Full-Stack</button>
+          <button class="pill" data-cat="automation">Automation &amp; AI</button>
+          <button class="pill" data-cat="mobile">Mobile &amp; Web</button>
+        </div>
+      </div>
+      <div class="grid-2" id="projects-grid"></div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+      <div class="section-header">
+        <h2>Work Experience</h2>
+      </div>
+      <div class="stack">
+        <article class="card">
+          <div class="timeline-head">
+            <div>
+              <h3>Video Post-Production &amp; Workflow Automation Developer</h3>
+              <div class="meta">Commercial YouTube &amp; Instagram Content Studio · Hong Kong</div>
+            </div>
+            <span class="period">2019 – Present</span>
+          </div>
+          <ul class="bullets">
+            <li>Designed and deployed an 8-tool cross-platform (macOS &amp; Windows) <strong>Python + FFmpeg</strong> post-production automation suite integrating local <code>whisper.cpp</code> Cantonese ASR, LLM subtitle formatting, and Premiere Pro XML/<code>.prproj</code> manipulation.</li>
+            <li>Built a dual-microphone stereo RMS active-speaker detector with anti-flicker hysteresis to automate 16:9-to-9:16 vertical reframing, plus a <strong>6-gate automated QC auditor</strong> checking L/R balance, loudness, trailing black frames, and missing SFX prior to delivery.</li>
+            <li>Collaborated end-to-end on video production, pacing, and quality assurance while continuously engineering internal tooling to reduce repetitive manual editing time.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="timeline-head">
+            <div>
+              <h3>Part-time Retail Assistant</h3>
+              <div class="meta">7-Eleven · Hong Kong</div>
+            </div>
+            <span class="period">2021 – 2024</span>
+          </div>
+          <ul class="bullets">
+            <li>Assisted the store manager with daily administrative reporting, inventory coordination, and shift task allocation.</li>
+            <li>Maintained smooth high-volume store operations through structured multitasking and team coordination.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+      <div class="section-header">
+        <h2>Education</h2>
+      </div>
+      <div class="stack">
+        <article class="card">
+          <div class="timeline-head">
+            <div>
+              <h3>The Hong Kong University of Science and Technology (HKUST)</h3>
+              <div class="meta">Undergraduate Program in Computer Science</div>
+            </div>
+            <span class="period">2025 – Present</span>
+          </div>
+          <ul class="bullets">
+            <li>Core CS Coursework: C++ Object-Oriented Programming &amp; Data Structures (COMP2011 / COMP2012), Computer Organization &amp; MIPS Assembly (COMP2611), Artificial Intelligence &amp; Machine Learning (COMP2211), Design &amp; Analysis of Algorithms (COMP3711), Discrete Math (COMP2711).</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="timeline-head">
+            <div>
+              <h3>Hong Kong Institute of Vocational Education (IVE)</h3>
+              <div class="meta">Higher Diploma in Software Engineering · CGPA 3.9+ / 4.0</div>
+            </div>
+            <span class="period">2023 – 2025</span>
+          </div>
+          <ul class="bullets">
+            <li>Key Modules: Enterprise Software (Spring Boot Microservices), Enterprise Systems Development (Jakarta EE), Contemporary Software Engineering (GoF Design Patterns), Mobile Systems (Android), AI &amp; Machine Learning (PyTorch/YOLO), Final Year Project.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="timeline-head">
+            <div>
+              <h3>Hong Kong Institute of Vocational Education (IVE)</h3>
+              <div class="meta">Foundation Diploma in Information Technology · CMA 78.5 / 100</div>
+            </div>
+            <span class="period">2022 – 2023</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="section-header">
+        <h2>Technical Skills</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="card">
+          <div class="skill-group-title">Languages</div>
+          <div class="tags">
+            <span class="tag">Java 17</span><span class="tag">Python</span><span class="tag">C++</span>
+            <span class="tag">PHP</span><span class="tag">JavaScript / TS</span><span class="tag">SQL</span><span class="tag">MIPS Assembly</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="skill-group-title">Backend &amp; Architecture</div>
+          <div class="tags">
+            <span class="tag">Spring Boot 3</span><span class="tag">Spring Cloud / Eureka</span><span class="tag">REST APIs</span>
+            <span class="tag">Microservices</span><span class="tag">Jakarta EE 10</span><span class="tag">Node.js</span><span class="tag">GoF Patterns</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="skill-group-title">Databases &amp; Security</div>
+          <div class="tags">
+            <span class="tag">MySQL</span><span class="tag">Firebase RTDB</span><span class="tag">SQLite</span>
+            <span class="tag">Stripe API</span><span class="tag">Google OAuth 2.0</span><span class="tag">JWT</span><span class="tag">Encryption</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="skill-group-title">AI, Media &amp; Tooling</div>
+          <div class="tags">
+            <span class="tag">FFmpeg</span><span class="tag">whisper.cpp</span><span class="tag">PyTorch / YOLO</span>
+            <span class="tag">Gemini API</span><span class="tag">Git / GitHub</span><span class="tag">Maven / Gradle</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 William Lee (Lee Him Ting) · Built for clarity &amp; print-to-PDF.</span>
+      <span><a href="https://github.com/BBBTing" target="_blank" rel="noopener">github.com/BBBTing</a></span>
+    </footer>
+  </div>
+
+  <script>
+    const projects = [
+      {
+        title: "AI-Assisted Video Post-Production Pipeline",
+        badge: "Production Tool",
+        badgeAccent: true,
+        cats: ["automation", "backend"],
+        period: "2025 – Present",
+        github: null,
+        bullets: [
+          "8-tool cross-platform Python/FFmpeg CLI suite automating silence pre-cuts, Cantonese ASR subtitles (whisper.cpp + Gemini API), and dual-mic RMS 9:16 reframing in Premiere Pro XML/.prproj.",
+          "Includes a 6-gate pre-upload QC auditor catching stereo L/R imbalance, loudness issues, trailing black frames, and missing SFX."
+        ],
+        tags: ["Python", "FFmpeg", "whisper.cpp", "Premiere XML", "Gemini API"]
+      },
+      {
+        title: "Spring Boot E-Commerce Microservices Suite",
+        badge: "Public Repo",
+        badgeAccent: true,
+        cats: ["backend"],
+        period: "2025",
+        github: "https://github.com/BBBTing/spring-boot-ecommerce-microservices",
+        bullets: [
+          "Architected 5 independent RESTful microservices (Product Catalog, Shopping Cart, Order Processing, Exchange Rate, Currency Conversion) registered with a centralized Eureka Naming Server.",
+          "Implemented modular Maven builds, Spring Data REST endpoints, and Actuator health checks."
+        ],
+        tags: ["Java 17", "Spring Boot 3.4", "Spring Cloud", "Eureka", "Maven"]
+      },
+      {
+        title: "Full-Stack E-Commerce Camera Platform",
+        badge: "Public Repo",
+        badgeAccent: true,
+        cats: ["fullstack", "backend"],
+        period: "2026",
+        github: "https://github.com/BBBTing/premium-camera-shop",
+        bullets: [
+          "End-to-end MVC PHP & MySQL e-commerce platform with RESTful APIs, Stripe checkout integration, and an admin analytics & order dashboard.",
+          "Implemented Google OAuth 2.0 + JWT authentication and custom field-level encryption helpers for sensitive customer/payment data."
+        ],
+        tags: ["PHP MVC", "MySQL", "Stripe API", "Google OAuth", "JWT"]
+      },
+      {
+        title: "Multi-Platform Card Exchange & Inventory System (FYP)",
+        badge: "Team Project · PM & Backend",
+        badgeAccent: false,
+        cats: ["fullstack", "automation", "backend"],
+        period: "2024 – 2025",
+        github: null,
+        bullets: [
+          "Served as Technical Project Manager & System Architecture Lead in a 4-person Agile team building an omnichannel order & inventory platform for a Hong Kong collectible card store.",
+          "Engineered Firebase Realtime Database workflows, Python YOLO/PyTorch card-recognition API integration, and core React.js web business logic."
+        ],
+        tags: ["React.js", "React Native", "Firebase", "Python AI", "Technical PM"]
+      },
+      {
+        title: "Java GoF Design Patterns RPG Engine",
+        badge: "Public Repo",
+        badgeAccent: false,
+        cats: ["backend"],
+        period: "2024",
+        github: "https://github.com/BBBTing/java-design-patterns-rpg",
+        bullets: [
+          "Extensible Java CLI RPG management engine applying Command (multi-step Undo/Redo), Memento (Caretaker snapshots), and Abstract Factory patterns."
+        ],
+        tags: ["Java", "Command", "Memento", "Factory", "OOP"]
+      },
+      {
+        title: "EventSphere — Jakarta EE 10 Web Platform",
+        badge: "Public Repo",
+        badgeAccent: false,
+        cats: ["backend", "fullstack"],
+        period: "2025",
+        github: "https://github.com/BBBTing/jakarta-ee-eventsphere",
+        bullets: [
+          "Enterprise Java web application built with Jakarta EE 10 Servlets, JSP, JPA persistence, and Maven WAR packaging for GlassFish."
+        ],
+        tags: ["Java", "Jakarta EE 10", "Servlets / JSP", "JPA", "Maven"]
+      },
+      {
+        title: "Native Android Multi-Stage Game & Frontend Mini-Projects",
+        badge: "Public Repos",
+        badgeAccent: false,
+        cats: ["mobile"],
+        period: "2024",
+        github: "https://github.com/BBBTing/android-multi-stage-game",
+        bullets: [
+          "Native Java Android 6-stage game with SQLite persistence (DBHelper), multi-threading, and RecyclerView leaderboard; plus HTML5/CSS3/JS catalog & encyclopedia mini-projects."
+        ],
+        tags: ["Android SDK", "Java", "SQLite", "HTML5 / CSS3 / JS"]
+      }
+    ];
+
+    let activeCat = "all";
+    const grid = document.getElementById("projects-grid");
+
+    function renderProjects() {
+      const items = activeCat === "all" ? projects : projects.filter(p => p.cats.includes(activeCat));
+      grid.innerHTML = items.map(p => `
+        <article class="card">
+          <div class="card-top">
+            <div>
+              <h3>${p.github ? `<a href="${p.github}" target="_blank" rel="noopener">${p.title} ↗</a>` : p.title}</h3>
+              <div class="meta">${p.period}</div>
+            </div>
+            <span class="badge ${p.badgeAccent ? 'badge-accent' : ''}">${p.badge}</span>
+          </div>
+          <ul class="bullets">
+            ${p.bullets.map(b => `<li>${b}</li>`).join("")}
+          </ul>
+          <div class="tags">
+            ${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.querySelectorAll("#project-filters .pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeCat = btn.dataset.cat;
+        document.querySelectorAll("#project-filters .pill").forEach(b => b.classList.toggle("active", b === btn));
+        renderProjects();
+      });
+    });
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+      document.getElementById("theme-btn").textContent = next === "dark" ? "Light Mode" : "Dark Mode";
+    }
+
+    function copyEmail() {
+      const btn = document.getElementById("copy-email-btn");
+      navigator.clipboard.writeText("williamlee0715@gmail.com").then(() => {
+        const old = btn.textContent;
+        btn.textContent = "Copied ✓";
+        setTimeout(() => btn.textContent = old, 1500);
+      });
+    }
+
+    renderProjects();
+  </script>
+</body>
+</html>
