@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,65 +7,75 @@
   <meta name="description" content="William Lee (Lee Him Ting) — HKUST BEng Computer Science undergraduate specializing in backend architecture, microservices, systems logic, and Python/FFmpeg automation." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      /* Ink-tinted Light Ramp + Deep Oxford Navy Accent */
-      --bg: #f6f8fb;
-      --surface: #ffffff;
-      --surface-raised: #edf1f7;
-      --border: rgba(11, 33, 64, 0.10);
-      --border-strong: rgba(11, 33, 64, 0.20);
+      /* Default: Midnight Navy Chassis + Brushed Gold Inner Frame (Strike Freedom / Kuuga Heritage) */
+      --bg: #060e1a;
+      --bg-grid: rgba(140, 183, 235, 0.038);
+      --bg-glow: rgba(24, 62, 118, 0.22);
+      --surface: #0b1729;
+      --surface-raised: #11223b;
+      --surface-hover: #152a48;
+      --border: rgba(206, 224, 248, 0.11);
+      --border-strong: rgba(206, 224, 248, 0.24);
 
-      --text-primary: #0b1829;
-      --text-secondary: #3b4b61;
-      --text-muted: #5c6c82;
+      --text-primary: #ebf1f9;
+      --text-secondary: #a4b6cf;
+      --text-muted: #7287a6;
 
-      /* Signature Deep Oxford Navy + Subtle Brushed Gold Inner Frame (Strike Freedom / Kuuga) */
-      --navy: #0b2140;
-      --navy-hover: #12315c;
-      --navy-ink: #0f2c54;
-      --navy-soft: rgba(11, 33, 64, 0.06);
-      --gold: #a88435;
-      --gold-soft: rgba(168, 132, 53, 0.28);
-      --gold-hairline: rgba(201, 164, 73, 0.45);
+      --navy: #dce7f7;
+      --navy-hover: #ffffff;
+      --navy-ink: #8cb7eb;
+      --navy-soft: rgba(140, 183, 235, 0.10);
 
-      /* Dossier card stays Deep Navy in light mode as the hero visual moment */
-      --dossier-bg: #08182e;
-      --dossier-surface: #0f2442;
-      --dossier-border: rgba(226, 236, 249, 0.14);
+      --gold: #cfa952;
+      --gold-bright: #e3c16e;
+      --gold-soft: rgba(207, 169, 82, 0.14);
+      --gold-hairline: rgba(207, 169, 82, 0.45);
+      --status-ok: #38c994;
+
+      --dossier-bg: #0a182d;
+      --dossier-surface: #122644;
+      --dossier-border: rgba(206, 224, 248, 0.15);
       --dossier-text: #eef3fa;
       --dossier-secondary: #b7c8df;
-      --dossier-muted: #8aa3c4;
+      --dossier-muted: #829bc0;
 
       --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    [data-theme="dark"] {
-      /* Midnight Navy Dark Ramp */
-      --bg: #07111f;
-      --surface: #0c192c;
-      --surface-raised: #132540;
-      --border: rgba(214, 228, 247, 0.10);
-      --border-strong: rgba(214, 228, 247, 0.20);
+    [data-theme="light"] {
+      /* Technical Cool Paper + Deep Oxford Navy + Brushed Gold */
+      --bg: #f4f7fb;
+      --bg-grid: rgba(11, 33, 64, 0.04);
+      --bg-glow: rgba(11, 33, 64, 0.04);
+      --surface: #ffffff;
+      --surface-raised: #eaf0f7;
+      --surface-hover: #f0f4fa;
+      --border: rgba(11, 33, 64, 0.11);
+      --border-strong: rgba(11, 33, 64, 0.24);
 
-      --text-primary: #ecf1f8;
-      --text-secondary: #a8b8ce;
-      --text-muted: #7c90ac;
+      --text-primary: #0b1829;
+      --text-secondary: #394a61;
+      --text-muted: #5d6e85;
 
-      --navy: #dce7f7;
-      --navy-hover: #ffffff;
-      --navy-ink: #8cb7eb;
-      --navy-soft: rgba(140, 183, 235, 0.10);
-      --gold: #cfa952;
-      --gold-soft: rgba(207, 169, 82, 0.30);
-      --gold-hairline: rgba(207, 169, 82, 0.42);
+      --navy: #0b2140;
+      --navy-hover: #12315c;
+      --navy-ink: #12376b;
+      --navy-soft: rgba(11, 33, 64, 0.06);
 
-      --dossier-bg: #0f213b;
-      --dossier-surface: #162d4e;
-      --dossier-border: rgba(214, 228, 247, 0.14);
+      --gold: #a88435;
+      --gold-bright: #8f6e27;
+      --gold-soft: rgba(168, 132, 53, 0.12);
+      --gold-hairline: rgba(168, 132, 53, 0.48);
+      --status-ok: #128a5e;
+
+      --dossier-bg: #08182e;
+      --dossier-surface: #0f2442;
+      --dossier-border: rgba(226, 236, 249, 0.16);
       --dossier-text: #eef3fa;
       --dossier-secondary: #b7c8df;
       --dossier-muted: #8aa3c4;
@@ -76,7 +86,13 @@
 
     body {
       margin: 0;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(900px 460px at 82% -8%, var(--bg-glow), transparent 70%),
+        linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+      background-size: 100% 100%, 32px 32px, 32px 32px;
+      background-attachment: fixed;
       color: var(--text-primary);
       font-family: var(--sans);
       font-size: 15px;
@@ -84,7 +100,7 @@
       font-weight: 400;
       -webkit-font-smoothing: antialiased;
       font-variant-numeric: tabular-nums;
-      transition: background-color 160ms var(--ease), color 160ms var(--ease);
+      transition: background-color 180ms var(--ease), color 180ms var(--ease);
     }
 
     a {
@@ -98,23 +114,23 @@
     }
     a:focus-visible,
     button:focus-visible {
-      outline: 2px solid var(--navy-ink);
+      outline: 2px solid var(--gold);
       outline-offset: 2px;
     }
 
-    /* Top Bar */
-    .topbar {
+    /* Sticky Top Navigation + Precision Telemetry Sub-Bar */
+    .header-shell {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: color-mix(in srgb, var(--bg) 92%, transparent);
-      backdrop-filter: blur(8px);
+      z-index: 30;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
       max-width: 1080px;
       margin: 0 auto;
-      height: 60px;
+      height: 58px;
       padding: 0 24px;
       display: flex;
       align-items: center;
@@ -125,47 +141,153 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 600;
+      letter-spacing: 0.01em;
       color: var(--text-primary);
       text-decoration: none;
     }
     .wordmark:hover { text-decoration: none; }
     .wordmark-bar {
-      width: 3px;
-      height: 16px;
-      background: var(--navy);
-      border-bottom: 4px solid var(--gold);
+      width: 4px;
+      height: 18px;
+      background: var(--navy-ink);
+      border-bottom: 5px solid var(--gold);
       border-radius: 1px;
       display: inline-block;
     }
-    [data-theme="dark"] .wordmark-bar { background: var(--navy-ink); }
+    .wordmark-code {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      padding-left: 8px;
+      border-left: 1px solid var(--border-strong);
+      letter-spacing: 0.04em;
+    }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
-      font-size: 14px;
+      gap: 22px;
+      font-size: 13.5px;
       font-weight: 500;
     }
-    .nav-links a { color: var(--text-secondary); }
-    .nav-links a:hover { color: var(--text-primary); text-decoration: none; }
+    .nav-links a {
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-links a .nav-idx {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+    .nav-links a.active .nav-idx { color: var(--gold); }
 
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
+    }
+
+    /* Precision Telemetry Bar */
+    .telemetry-bar {
+      position: relative;
+      border-top: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface) 75%, transparent);
+    }
+    .telemetry-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      height: 30px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+    .telemetry-left,
+    .telemetry-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-secondary);
+    }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--status-ok);
+      box-shadow: 0 0 8px color-mix(in srgb, var(--status-ok) 70%, transparent);
+      animation: pulse-dot 2.8s ease-in-out infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    .telemetry-sec {
+      color: var(--gold);
+      font-weight: 500;
+    }
+    .cmd-trigger {
+      appearance: none;
+      background: var(--surface-raised);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 3px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: border-color 140ms var(--ease), color 140ms var(--ease);
+    }
+    .cmd-trigger:hover {
+      border-color: var(--gold);
+      color: var(--text-primary);
+    }
+    .telemetry-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: transparent;
+      pointer-events: none;
+    }
+    .telemetry-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--navy-ink), var(--gold));
+      transition: width 80ms linear;
     }
 
     /* Buttons */
     .btn {
       appearance: none;
       font-family: var(--sans);
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 500;
-      height: 40px;
+      height: 38px;
       padding: 0 16px;
-      border-radius: 8px;
+      border-radius: 4px;
       border: 1px solid var(--border-strong);
       background: var(--surface);
       color: var(--text-primary);
@@ -179,156 +301,178 @@
     }
     .btn:hover {
       background: var(--surface-raised);
-      border-color: var(--navy-ink);
+      border-color: var(--gold-hairline);
       text-decoration: none;
+      transform: translateY(-1px);
     }
-    .btn:active { transform: scale(0.98); }
+    .btn:active { transform: translateY(0); }
 
     .btn-sm {
-      height: 32px;
-      padding: 0 12px;
-      font-size: 13px;
-      border-radius: 6px;
+      height: 30px;
+      padding: 0 11px;
+      font-size: 12.5px;
     }
     .btn-primary {
       background: var(--navy);
       border-color: var(--navy);
-      color: #ffffff;
+      color: #060e1a;
+      font-weight: 600;
     }
     .btn-primary:hover {
       background: var(--navy-hover);
-      border-color: var(--navy-hover);
+      border-color: var(--gold);
+      color: #060e1a;
+    }
+    [data-theme="light"] .btn-primary {
+      background: #0b2140;
+      border-color: #0b2140;
       color: #ffffff;
     }
-    [data-theme="dark"] .btn-primary {
-      background: #dce7f7;
-      border-color: #dce7f7;
-      color: #07111f;
-    }
-    [data-theme="dark"] .btn-primary:hover {
-      background: #ffffff;
-      border-color: #ffffff;
-      color: #07111f;
+    [data-theme="light"] .btn-primary:hover {
+      background: #12315c;
+      border-color: var(--gold);
+      color: #ffffff;
     }
 
     .text-link {
-      font-size: 13px;
+      font-family: var(--mono);
+      font-size: 12px;
       font-weight: 500;
       color: var(--text-secondary);
       background: none;
-      border: none;
+      border: 1px solid transparent;
       padding: 4px 8px;
       cursor: pointer;
-      font-family: var(--sans);
-      border-radius: 6px;
-      transition: color 140ms var(--ease), background-color 140ms var(--ease);
+      border-radius: 4px;
+      transition: color 140ms var(--ease), border-color 140ms var(--ease), background-color 140ms var(--ease);
     }
     .text-link:hover {
       color: var(--text-primary);
+      border-color: var(--border-strong);
       background: var(--navy-soft);
       text-decoration: none;
     }
 
-    /* Main Layout */
+    /* Main Container */
     .container {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 0 24px 80px;
+      padding: 0 24px 84px;
     }
 
-    /* Hero: Asymmetric Split + Deep Navy Dossier */
+    /* Hero: Asymmetric Spec-Sheet Split + Armored Dossier */
     .hero {
-      padding: 64px 0 56px;
+      padding: 56px 0 52px;
       border-bottom: 1px solid var(--border);
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.9fr);
-      gap: 48px;
+      grid-template-columns: minmax(0, 1.32fr) minmax(310px, 0.92fr);
+      gap: 44px;
       align-items: center;
     }
-    .hero-meta {
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
       font-family: var(--mono);
-      font-size: 13px;
-      color: var(--navy-ink);
-      margin: 0 0 16px;
+      font-size: 12px;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 0 0 14px;
+    }
+    .hero-eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 1px;
+      background: var(--gold);
     }
     .hero h1 {
-      margin: 0 0 16px;
-      font-size: clamp(36px, 4.5vw, 48px);
-      line-height: 1.08;
-      font-weight: 500;
+      margin: 0 0 14px;
+      font-size: clamp(36px, 4.6vw, 50px);
+      line-height: 1.06;
+      font-weight: 600;
       letter-spacing: -0.025em;
       color: var(--text-primary);
     }
     .hero-sub {
       margin: 0 0 28px;
       max-width: 540px;
-      font-size: 16px;
-      line-height: 1.6;
+      font-size: 15.5px;
+      line-height: 1.62;
       color: var(--text-secondary);
     }
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
-    /* Deep Navy Engineering Dossier Card (Hero Visual Moment) */
-    .dossier {
+    /* Armored Engineering Dossier Card */
+    .armor-frame {
       position: relative;
+      transition: transform 180ms var(--ease), border-color 180ms var(--ease), box-shadow 180ms var(--ease);
+    }
+    /* Four Precision Corner Brackets (Lock-on Effect) */
+    .corner {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      pointer-events: none;
+      transition: border-color 180ms var(--ease), width 180ms var(--ease), height 180ms var(--ease);
+    }
+    .corner-tl { top: -1px; left: -1px; border-top: 1.5px solid var(--gold-hairline); border-left: 1.5px solid var(--gold-hairline); }
+    .corner-tr { top: -1px; right: -1px; border-top: 1.5px solid var(--gold-hairline); border-right: 1.5px solid var(--gold-hairline); }
+    .corner-bl { bottom: -1px; left: -1px; border-bottom: 1.5px solid var(--gold-hairline); border-left: 1.5px solid var(--gold-hairline); }
+    .corner-br { bottom: -1px; right: -1px; border-bottom: 1.5px solid var(--gold-hairline); border-right: 1.5px solid var(--gold-hairline); }
+
+    .armor-frame:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: 0 12px 28px rgba(3, 8, 16, 0.28);
+    }
+    .armor-frame:hover .corner {
+      border-color: var(--gold-bright);
+      width: 13px;
+      height: 13px;
+    }
+
+    .dossier {
       background-color: var(--dossier-bg);
       background-image:
-        linear-gradient(to right, rgba(226, 236, 249, 0.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(226, 236, 249, 0.035) 1px, transparent 1px);
-      background-size: 24px 24px;
+        linear-gradient(to right, rgba(226, 236, 249, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 236, 249, 0.03) 1px, transparent 1px);
+      background-size: 20px 20px;
       color: var(--dossier-text);
       border: 1px solid var(--dossier-border);
       border-top: 2px solid var(--gold);
-      border-radius: 12px;
-      padding: 24px;
-    }
-    .dossier::before,
-    .dossier::after {
-      content: "";
-      position: absolute;
-      width: 8px;
-      height: 8px;
-      pointer-events: none;
-    }
-    .dossier::before {
-      bottom: 8px;
-      left: 8px;
-      border-left: 1px solid var(--gold-hairline);
-      border-bottom: 1px solid var(--gold-hairline);
-    }
-    .dossier::after {
-      bottom: 8px;
-      right: 8px;
-      border-right: 1px solid var(--gold-hairline);
-      border-bottom: 1px solid var(--gold-hairline);
+      border-radius: 3px;
+      padding: 22px 24px;
     }
     .dossier-head {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
-      padding-bottom: 16px;
-      margin-bottom: 16px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
       border-bottom: 1px solid var(--dossier-border);
     }
     .dossier-title {
       font-size: 14px;
-      font-weight: 500;
+      font-weight: 600;
+      letter-spacing: 0.02em;
       color: var(--dossier-text);
     }
     .dossier-code {
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--gold);
+      letter-spacing: 0.05em;
     }
     .dossier-rows {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
     .dossier-row {
       display: flex;
@@ -338,18 +482,22 @@
       font-size: 13px;
     }
     .dossier-label {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
       color: var(--dossier-muted);
       white-space: nowrap;
     }
     .dossier-val {
       font-family: var(--mono);
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--dossier-text);
       text-align: right;
     }
     .dossier-links {
-      margin-top: 20px;
-      padding-top: 16px;
+      margin-top: 18px;
+      padding-top: 14px;
       border-top: 1px solid var(--dossier-border);
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -359,13 +507,13 @@
       display: inline-flex;
       align-items: center;
       justify-content: space-between;
-      height: 36px;
-      padding: 0 12px;
-      border-radius: 6px;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 3px;
       background: var(--dossier-surface);
       border: 1px solid var(--dossier-border);
       color: var(--dossier-text);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 500;
       cursor: pointer;
       font-family: var(--sans);
@@ -373,18 +521,19 @@
     }
     .dossier-link:hover {
       background: #18365e;
-      border-color: rgba(226, 236, 249, 0.32);
+      border-color: var(--gold-hairline);
       text-decoration: none;
     }
     .dossier-link span.arrow {
       font-family: var(--mono);
-      color: var(--dossier-muted);
+      color: var(--gold);
       font-size: 12px;
     }
 
     /* Sections */
     section {
-      padding-top: 56px;
+      padding-top: 60px;
+      scroll-margin-top: 96px;
     }
     .section-head {
       display: flex;
@@ -392,68 +541,73 @@
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
-      padding-bottom: 16px;
+      padding-bottom: 14px;
       margin-bottom: 24px;
       border-bottom: 1px solid var(--border);
     }
     .section-title-wrap {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       gap: 12px;
+      flex-wrap: wrap;
     }
-    .section-rule {
-      width: 2px;
-      height: 20px;
-      background: var(--navy);
-      flex-shrink: 0;
+    .section-code {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--gold);
+      letter-spacing: 0.06em;
     }
-    [data-theme="dark"] .section-rule { background: var(--navy-ink); }
-
     h2 {
       margin: 0;
-      font-size: 22px;
+      font-size: 21px;
       line-height: 1.2;
-      font-weight: 500;
+      font-weight: 600;
+      letter-spacing: -0.01em;
       color: var(--text-primary);
     }
     .section-count {
       font-family: var(--mono);
-      font-size: 13px;
+      font-size: 12px;
       color: var(--text-muted);
+      padding: 1px 6px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      background: var(--surface);
     }
 
-    /* Filter Tabs (Quiet Controls, radius 6px) */
+    /* Mechanical Filter Tabs */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 4px;
-      padding: 4px;
-      background: var(--surface-raised);
+      padding: 3px;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 4px;
     }
     .filter-btn {
       appearance: none;
       border: 1px solid transparent;
       background: transparent;
       color: var(--text-secondary);
-      font-family: var(--sans);
-      font-size: 13px;
+      font-family: var(--mono);
+      font-size: 12px;
       font-weight: 500;
-      height: 32px;
-      padding: 0 12px;
-      border-radius: 6px;
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 3px;
       cursor: pointer;
       transition: background-color 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease);
     }
     .filter-btn:hover { color: var(--text-primary); }
     .filter-btn.active {
-      background: var(--surface);
+      background: var(--surface-raised);
       color: var(--text-primary);
-      border-color: var(--border-strong);
+      border-color: var(--gold-hairline);
     }
 
-    /* Projects: Flagship 2-up + Structured Engineering Index */
+    /* Flagship Project Cards (2-up Armored Spec Cards) */
     .flagship-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -464,46 +618,47 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-left: 2px solid var(--gold);
-      border-radius: 12px;
-      padding: 24px;
+      border-radius: 3px;
+      padding: 22px 24px;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
-    [data-theme="dark"] .project-card { border-left-color: var(--gold); }
-
     .project-top {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border);
     }
     .project-idx {
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--gold);
+      letter-spacing: 0.04em;
     }
     .project-period {
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-muted);
     }
     .project-card h3 {
       margin: 0;
-      font-size: 17px;
-      line-height: 1.3;
-      font-weight: 500;
+      font-size: 16.5px;
+      line-height: 1.32;
+      font-weight: 600;
       color: var(--text-primary);
     }
     .project-card h3 a { color: var(--text-primary); }
-    .project-card h3 a:hover { color: var(--navy-ink); }
+    .project-card h3 a:hover { color: var(--gold-bright); }
 
     .bullets {
       margin: 0;
       padding-left: 16px;
       color: var(--text-secondary);
       font-size: 14px;
-      line-height: 1.55;
+      line-height: 1.58;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -517,12 +672,12 @@
     }
     .tech-tag {
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-secondary);
       background: var(--surface-raised);
       border: 1px solid var(--border);
       padding: 2px 8px;
-      border-radius: 4px;
+      border-radius: 3px;
     }
 
     /* Compact Index Rows for Projects 03-07 */
@@ -530,12 +685,19 @@
       border-top: 1px solid var(--border);
     }
     .index-row {
+      position: relative;
       display: grid;
-      grid-template-columns: 44px minmax(0, 1.15fr) minmax(0, 1.5fr) auto;
+      grid-template-columns: 52px minmax(0, 1.15fr) minmax(0, 1.5fr) auto;
       gap: 20px;
       align-items: baseline;
-      padding: 20px 0;
+      padding: 18px 14px;
       border-bottom: 1px solid var(--border);
+      border-left: 2px solid transparent;
+      transition: background-color 140ms var(--ease), border-left-color 140ms var(--ease);
+    }
+    .index-row:hover {
+      background: var(--surface);
+      border-left-color: var(--gold);
     }
     .index-title {
       font-size: 15px;
@@ -544,10 +706,10 @@
       margin: 0 0 4px;
     }
     .index-title a { color: var(--text-primary); }
-    .index-title a:hover { color: var(--navy-ink); }
+    .index-title a:hover { color: var(--gold-bright); }
     .index-meta {
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-muted);
     }
     .index-desc {
@@ -570,89 +732,192 @@
     }
     .timeline-item {
       display: grid;
-      grid-template-columns: 180px minmax(0, 1fr);
+      grid-template-columns: 188px minmax(0, 1fr);
       gap: 24px;
-      padding: 24px 0;
+      padding: 22px 0;
       border-bottom: 1px solid var(--border);
     }
     .timeline-item:first-child { padding-top: 0; }
     .timeline-date {
       font-family: var(--mono);
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--text-muted);
       padding-top: 2px;
     }
     .timeline-body h3 {
       margin: 0 0 4px;
       font-size: 16px;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--text-primary);
     }
     .timeline-org {
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--navy-ink);
-      margin: 0 0 12px;
+      margin: 0 0 11px;
     }
 
-    /* Technical Skills Table */
+    /* Technical Skills Matrix */
     .skills-list {
       border-top: 1px solid var(--border);
     }
     .skill-row {
       display: grid;
-      grid-template-columns: 200px minmax(0, 1fr);
+      grid-template-columns: 210px minmax(0, 1fr);
       gap: 24px;
       align-items: baseline;
       padding: 16px 0;
       border-bottom: 1px solid var(--border);
     }
     .skill-cat {
-      font-size: 14px;
+      font-family: var(--mono);
+      font-size: 12.5px;
       font-weight: 500;
-      color: var(--text-primary);
+      color: var(--gold);
+      letter-spacing: 0.03em;
     }
     .skill-items {
       font-size: 14px;
       color: var(--text-secondary);
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     /* Footer */
     footer {
       margin-top: 64px;
-      padding-top: 24px;
+      padding-top: 22px;
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 16px;
-      font-size: 13px;
+      font-family: var(--mono);
+      font-size: 12px;
       color: var(--text-muted);
     }
     .footer-links {
       display: flex;
-      gap: 20px;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    /* Engineer Command Palette (Ctrl+K / Cmd+K) */
+    .cmd-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(3, 8, 16, 0.68);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 12vh 16px 16px;
+    }
+    .cmd-backdrop.open { display: flex; }
+    .cmd-modal {
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-top: 2px solid var(--gold);
+      border-radius: 4px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+    .cmd-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cmd-prompt {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--gold);
+    }
+    .cmd-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-family: var(--mono);
+      font-size: 13.5px;
+      outline: none;
+    }
+    .cmd-list {
+      max-height: 300px;
+      overflow-y: auto;
+      padding: 6px;
+    }
+    .cmd-item {
+      width: 100%;
+      appearance: none;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 3px;
+      padding: 9px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--text-secondary);
+      font-family: var(--sans);
+      font-size: 13.5px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .cmd-item.selected,
+    .cmd-item:hover {
+      background: var(--surface-raised);
+      border-color: var(--gold-hairline);
+      color: var(--text-primary);
+    }
+    .cmd-item-hint {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .cmd-footer {
+      padding: 8px 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-muted);
     }
 
     /* Responsive */
     @media (max-width: 840px) {
       .hero {
         grid-template-columns: 1fr;
-        padding: 40px 0 40px;
-        gap: 32px;
+        padding: 36px 0 36px;
+        gap: 28px;
       }
       .flagship-grid { grid-template-columns: 1fr; }
       .index-row {
         grid-template-columns: 1fr;
         gap: 8px;
+        padding: 16px 10px;
       }
       .timeline-item,
       .skill-row {
         grid-template-columns: 1fr;
-        gap: 8px;
+        gap: 6px;
       }
-      .nav-links { display: none; }
+      .nav-links,
+      .wordmark-code,
+      .telemetry-hide-sm { display: none; }
+    }
+
+    /* Respect Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
 
     /* Clean Print-to-PDF Mode */
@@ -660,62 +925,97 @@
       @page { margin: 12mm; }
       body {
         background: #ffffff !important;
+        background-image: none !important;
         color: #0b1829 !important;
         font-size: 10.5pt;
       }
-      .topbar, .filter-bar, .no-print { display: none !important; }
+      .header-shell, .filter-bar, .cmd-backdrop, .no-print, .corner { display: none !important; }
       .container { padding: 0; max-width: 100%; }
       .hero { padding: 0 0 20px; gap: 24px; }
       .dossier {
         background: #f6f8fb !important;
+        background-image: none !important;
         color: #0b1829 !important;
         border: 1px solid #cbd5e1 !important;
       }
       .dossier-title, .dossier-val, .dossier-link { color: #0b1829 !important; }
       .dossier-label, .dossier-code { color: #475569 !important; }
       .dossier-links { display: none !important; }
-      .project-card { break-inside: avoid; }
+      .project-card {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+      }
+      .index-row { padding: 12px 0; }
     }
   </style>
 </head>
 <body>
-  <nav class="topbar" aria-label="Primary navigation">
-    <div class="topbar-inner">
+  <div class="header-shell">
+    <nav class="topbar-inner" aria-label="Primary navigation">
       <a class="wordmark" href="#">
         <span class="wordmark-bar" aria-hidden="true"></span>
         <span>William Lee</span>
+        <span class="wordmark-code">SWE // HK</span>
       </a>
-      <div class="nav-links">
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#education">Education</a>
-        <a href="#skills">Skills</a>
+      <div class="nav-links" id="nav-links">
+        <a href="#projects" data-nav="projects"><span class="nav-idx">01</span>Projects</a>
+        <a href="#experience" data-nav="experience"><span class="nav-idx">02</span>Experience</a>
+        <a href="#education" data-nav="education"><span class="nav-idx">03</span>Education</a>
+        <a href="#skills" data-nav="skills"><span class="nav-idx">04</span>Skills</a>
       </div>
       <div class="nav-actions">
-        <button class="text-link" id="theme-btn" type="button" onclick="toggleTheme()">Dark</button>
+        <button class="text-link" id="theme-btn" type="button" onclick="toggleTheme()">Light</button>
         <button class="btn btn-sm" type="button" onclick="window.print()">Print CV</button>
       </div>
+    </nav>
+
+    <div class="telemetry-bar" aria-label="System telemetry">
+      <div class="telemetry-inner">
+        <div class="telemetry-left">
+          <span class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>SYS: ONLINE</span>
+          </span>
+          <span class="telemetry-sec" id="telemetry-sec">SEC-00 // OVERVIEW</span>
+        </div>
+        <div class="telemetry-right">
+          <span class="telemetry-hide-sm">SCROLL <strong id="scroll-pct" style="color:var(--text-primary);font-weight:500;">00%</strong></span>
+          <button class="cmd-trigger" type="button" onclick="openCmdPalette()" title="Open Command Palette">
+            <span>CMD</span>
+            <span style="color:var(--gold);">Ctrl+K</span>
+          </button>
+        </div>
+      </div>
+      <div class="telemetry-progress-track">
+        <div class="telemetry-progress-fill" id="scroll-bar"></div>
+      </div>
     </div>
-  </nav>
+  </div>
 
   <main class="container">
-    <header class="hero">
+    <header class="hero" id="overview" data-sec="SEC-00 // OVERVIEW">
       <div>
-        <p class="hero-meta">HKUST BEng Computer Science · Hong Kong</p>
+        <p class="hero-eyebrow" data-decode="UNIT // HKUST BENG COMPUTER SCIENCE · HONG KONG">UNIT // HKUST BENG COMPUTER SCIENCE · HONG KONG</p>
         <h1>William Lee</h1>
         <p class="hero-sub">
           Backend, systems, and full-stack software engineering student. I build Spring Boot microservices, PHP/MySQL payment platforms, and Python/FFmpeg post-production tools from architecture through deployment.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="https://github.com/BBBTing" target="_blank" rel="noopener">View GitHub</a>
-          <a class="btn" href="https://www.linkedin.com/in/william-lee-him-ting/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-primary" href="https://github.com/BBBTing" target="_blank" rel="noopener">View GitHub ↗</a>
+          <a class="btn" href="https://www.linkedin.com/in/william-lee-him-ting/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <button class="btn" type="button" onclick="openCmdPalette()">Command Palette</button>
         </div>
       </div>
 
-      <aside class="dossier" aria-label="Profile overview">
+      <aside class="dossier armor-frame" aria-label="Profile overview">
+        <span class="corner corner-tl" aria-hidden="true"></span>
+        <span class="corner corner-tr" aria-hidden="true"></span>
+        <span class="corner corner-bl" aria-hidden="true"></span>
+        <span class="corner corner-br" aria-hidden="true"></span>
         <div class="dossier-head">
           <span class="dossier-title">Lee Him Ting</span>
-          <span class="dossier-code">HK · 2026</span>
+          <span class="dossier-code" data-decode="SPEC // HK-2026">SPEC // HK-2026</span>
         </div>
         <div class="dossier-rows">
           <div class="dossier-row">
@@ -724,7 +1024,7 @@
           </div>
           <div class="dossier-row">
             <span class="dossier-label">IVE HDSE</span>
-            <span class="dossier-val">Distinction · 3.83 / 4.00</span>
+            <span class="dossier-val" data-decode="Distinction · 3.83 / 4.00">Distinction · 3.83 / 4.00</span>
           </div>
           <div class="dossier-row">
             <span class="dossier-label">Focus</span>
@@ -752,10 +1052,10 @@
       </aside>
     </header>
 
-    <section id="projects">
+    <section id="projects" data-sec="SEC-01 // PROJECTS">
       <div class="section-head">
         <div class="section-title-wrap">
-          <span class="section-rule" aria-hidden="true"></span>
+          <span class="section-code">SEC-01 //</span>
           <h2>Selected engineering projects</h2>
           <span class="section-count" id="project-count">07</span>
         </div>
@@ -772,10 +1072,10 @@
       <div class="project-index" id="project-index"></div>
     </section>
 
-    <section id="experience">
+    <section id="experience" data-sec="SEC-02 // EXPERIENCE">
       <div class="section-head">
         <div class="section-title-wrap">
-          <span class="section-rule" aria-hidden="true"></span>
+          <span class="section-code">SEC-02 //</span>
           <h2>Work experience</h2>
         </div>
       </div>
@@ -819,10 +1119,10 @@
       </div>
     </section>
 
-    <section id="education">
+    <section id="education" data-sec="SEC-03 // EDUCATION">
       <div class="section-head">
         <div class="section-title-wrap">
-          <span class="section-rule" aria-hidden="true"></span>
+          <span class="section-code">SEC-03 //</span>
           <h2>Education</h2>
         </div>
       </div>
@@ -860,37 +1160,38 @@
       </div>
     </section>
 
-    <section id="skills">
+    <section id="skills" data-sec="SEC-04 // SKILLS">
       <div class="section-head">
         <div class="section-title-wrap">
-          <span class="section-rule" aria-hidden="true"></span>
+          <span class="section-code">SEC-04 //</span>
           <h2>Technical skills</h2>
         </div>
       </div>
 
       <div class="skills-list">
         <div class="skill-row">
-          <div class="skill-cat">Languages</div>
+          <div class="skill-cat">01 // LANGUAGES</div>
           <div class="skill-items">Java 17, C++, Python, PHP, HTML / CSS / JavaScript, SQL, MIPS Assembly</div>
         </div>
         <div class="skill-row">
-          <div class="skill-cat">Backend &amp; architecture</div>
+          <div class="skill-cat">02 // BACKEND &amp; ARCH</div>
           <div class="skill-items">Spring Boot 3, Spring Cloud (Eureka), RESTful APIs, Microservices, Jakarta EE 10 (Servlets / JSP / JPA), MVC, GoF Design Patterns</div>
         </div>
         <div class="skill-row">
-          <div class="skill-cat">Mobile, data &amp; systems</div>
+          <div class="skill-cat">03 // MOBILE &amp; DATA</div>
           <div class="skill-items">Android SDK, MySQL, SQLite, Firebase Realtime Database, Operating Systems &amp; Network Fundamentals</div>
         </div>
         <div class="skill-row">
-          <div class="skill-cat">AI, media &amp; tooling</div>
+          <div class="skill-cat">04 // AI &amp; TOOLING</div>
           <div class="skill-items">PyTorch / YOLO, FFmpeg, whisper.cpp, Gemini API, Git / GitHub, Maven, Gradle, macOS &amp; Windows CLI</div>
         </div>
       </div>
     </section>
 
     <footer>
-      <span>© 2026 William Lee (Lee Him Ting)</span>
+      <span>© 2026 William Lee (Lee Him Ting) · REV 2.0</span>
       <div class="footer-links">
+        <a href="v1.html">Archive v1</a>
         <a href="https://github.com/BBBTing" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/william-lee-him-ting/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="mailto:williamlee0715@gmail.com">williamlee0715@gmail.com</a>
@@ -898,10 +1199,25 @@
     </footer>
   </main>
 
+  <!-- Engineer Command Palette -->
+  <div class="cmd-backdrop" id="cmd-backdrop" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="cmd-modal">
+      <div class="cmd-input-wrap">
+        <span class="cmd-prompt">&gt;_</span>
+        <input class="cmd-input" id="cmd-input" type="text" placeholder="Type a command or section..." autocomplete="off" />
+      </div>
+      <div class="cmd-list" id="cmd-list"></div>
+      <div class="cmd-footer">
+        <span>↑↓ Navigate · ↵ Execute</span>
+        <span>ESC Close</span>
+      </div>
+    </div>
+  </div>
+
   <script>
     const projects = [
       {
-        idx: "01",
+        idx: "PRJ-01",
         featured: true,
         title: "AI-Assisted Video Post-Production Pipeline",
         period: "2025 – Present",
@@ -915,7 +1231,7 @@
         tags: ["Python", "FFmpeg", "whisper.cpp", "Premiere XML", "Gemini API"]
       },
       {
-        idx: "02",
+        idx: "PRJ-02",
         featured: true,
         title: "Spring Boot E-Commerce Microservices Suite",
         period: "2025",
@@ -999,7 +1315,11 @@
 
       flagshipEl.style.display = flagship.length ? "grid" : "none";
       flagshipEl.innerHTML = flagship.map(p => `
-        <article class="project-card">
+        <article class="project-card armor-frame">
+          <span class="corner corner-tl" aria-hidden="true"></span>
+          <span class="corner corner-tr" aria-hidden="true"></span>
+          <span class="corner corner-bl" aria-hidden="true"></span>
+          <span class="corner corner-br" aria-hidden="true"></span>
           <div class="project-top">
             <span class="project-idx">${p.idx} · ${p.status}</span>
             <span class="project-period">${p.period}</span>
@@ -1044,9 +1364,9 @@
 
     function toggleTheme() {
       const html = document.documentElement;
-      const next = html.getAttribute("data-theme") === "light" ? "dark" : "light";
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
       html.setAttribute("data-theme", next);
-      document.getElementById("theme-btn").textContent = next === "light" ? "Dark" : "Light";
+      document.getElementById("theme-btn").textContent = next === "dark" ? "Light" : "Dark";
     }
 
     function copyEmail() {
@@ -1056,6 +1376,133 @@
         setTimeout(() => { btn.querySelector("span").textContent = "Copy email"; }, 1600);
       });
     }
+
+    /* Telemetry: Scroll Progress + Active Section Tracking */
+    const scrollPctEl = document.getElementById("scroll-pct");
+    const scrollBarEl = document.getElementById("scroll-bar");
+    const telemetrySecEl = document.getElementById("telemetry-sec");
+    const navAnchors = document.querySelectorAll("#nav-links a");
+
+    function updateScrollTelemetry() {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((window.scrollY / docHeight) * 100))) : 0;
+      scrollPctEl.textContent = String(pct).padStart(2, "0") + "%";
+      scrollBarEl.style.width = pct + "%";
+    }
+    window.addEventListener("scroll", updateScrollTelemetry, { passive: true });
+    updateScrollTelemetry();
+
+    const sections = document.querySelectorAll("[data-sec]");
+    const secObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          telemetrySecEl.textContent = entry.target.dataset.sec;
+          const id = entry.target.id;
+          navAnchors.forEach(a => a.classList.toggle("active", a.dataset.nav === id));
+        }
+      });
+    }, { rootMargin: "-20% 0px -65% 0px", threshold: 0 });
+    sections.forEach(s => secObserver.observe(s));
+
+    /* 0.4s Mechanical Character Decode (One-time on load) */
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!prefersReduced) {
+      const glyphPool = "0123456789ABCDEF/·-";
+      document.querySelectorAll("[data-decode]").forEach(el => {
+        const target = el.dataset.decode;
+        const duration = 400;
+        const start = performance.now();
+        function step(now) {
+          const progress = Math.min(1, (now - start) / duration);
+          const locked = Math.floor(progress * target.length);
+          let out = "";
+          for (let i = 0; i < target.length; i++) {
+            if (i < locked || target[i] === " ") {
+              out += target[i];
+            } else {
+              out += glyphPool[Math.floor(Math.random() * glyphPool.length)];
+            }
+          }
+          el.textContent = out;
+          if (progress < 1) requestAnimationFrame(step);
+          else el.textContent = target;
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    /* Engineer Command Palette (Ctrl+K / Cmd+K) */
+    const cmdBackdrop = document.getElementById("cmd-backdrop");
+    const cmdInput = document.getElementById("cmd-input");
+    const cmdListEl = document.getElementById("cmd-list");
+    let cmdIndex = 0;
+
+    const commands = [
+      { label: "Jump to Projects", hint: "SEC-01", run: () => location.hash = "#projects" },
+      { label: "Jump to Work Experience", hint: "SEC-02", run: () => location.hash = "#experience" },
+      { label: "Jump to Education", hint: "SEC-03", run: () => location.hash = "#education" },
+      { label: "Jump to Technical Skills", hint: "SEC-04", run: () => location.hash = "#skills" },
+      { label: "Toggle Dark / Light Theme", hint: "THEME", run: () => toggleTheme() },
+      { label: "Copy Email Address", hint: "COPY", run: () => copyEmail() },
+      { label: "Open GitHub Profile", hint: "EXT ↗", run: () => window.open("https://github.com/BBBTing", "_blank", "noopener") },
+      { label: "Open LinkedIn Profile", hint: "EXT ↗", run: () => window.open("https://www.linkedin.com/in/william-lee-him-ting/", "_blank", "noopener") },
+      { label: "View Archived v1 Design", hint: "v1.html", run: () => window.location.href = "v1.html" },
+      { label: "Print / Save as PDF CV", hint: "PRINT", run: () => window.print() }
+    ];
+
+    function getFilteredCommands() {
+      const q = cmdInput.value.trim().toLowerCase();
+      return q ? commands.filter(c => c.label.toLowerCase().includes(q) || c.hint.toLowerCase().includes(q)) : commands;
+    }
+
+    function renderCommands() {
+      const list = getFilteredCommands();
+      if (cmdIndex >= list.length) cmdIndex = 0;
+      cmdListEl.innerHTML = list.map((c, i) => `
+        <button class="cmd-item ${i === cmdIndex ? "selected" : ""}" type="button" data-i="${i}">
+          <span>${c.label}</span>
+          <span class="cmd-item-hint">${c.hint}</span>
+        </button>
+      `).join("") || `<div style="padding:12px;font-family:var(--mono);font-size:12px;color:var(--text-muted);">No matching commands</div>`;
+
+      cmdListEl.querySelectorAll(".cmd-item").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = list[Number(btn.dataset.i)];
+          closeCmdPalette();
+          if (item) item.run();
+        });
+      });
+    }
+
+    function openCmdPalette() {
+      cmdBackdrop.classList.add("open");
+      cmdInput.value = "";
+      cmdIndex = 0;
+      renderCommands();
+      setTimeout(() => cmdInput.focus(), 10);
+    }
+
+    function closeCmdPalette() {
+      cmdBackdrop.classList.remove("open");
+    }
+
+    cmdBackdrop.addEventListener("click", e => {
+      if (e.target === cmdBackdrop) closeCmdPalette();
+    });
+    cmdInput.addEventListener("input", () => { cmdIndex = 0; renderCommands(); });
+    document.addEventListener("keydown", e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        cmdBackdrop.classList.contains("open") ? closeCmdPalette() : openCmdPalette();
+        return;
+      }
+      if (!cmdBackdrop.classList.contains("open")) return;
+      const list = getFilteredCommands();
+      if (e.key === "Escape") { closeCmdPalette(); }
+      else if (e.key === "ArrowDown" && list.length) { e.preventDefault(); cmdIndex = (cmdIndex + 1) % list.length; renderCommands(); }
+      else if (e.key === "ArrowUp" && list.length) { e.preventDefault(); cmdIndex = (cmdIndex - 1 + list.length) % list.length; renderCommands(); }
+      else if (e.key === "Enter" && list[cmdIndex]) { e.preventDefault(); const item = list[cmdIndex]; closeCmdPalette(); item.run(); }
+    });
 
     renderProjects();
   </script>
