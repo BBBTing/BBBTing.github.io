@@ -889,10 +889,13 @@
     }
 
     /* Responsive */
+    .cmd-label-mobile { display: none; }
+
     @media (max-width: 840px) {
+      body { background-attachment: scroll; }
       .hero {
         grid-template-columns: 1fr;
-        padding: 36px 0 36px;
+        padding: 32px 0 36px;
         gap: 28px;
       }
       .flagship-grid { grid-template-columns: 1fr; }
@@ -909,6 +912,46 @@
       .nav-links,
       .wordmark-code,
       .telemetry-hide-sm { display: none; }
+      .cmd-label-desktop { display: none; }
+      .cmd-label-mobile { display: inline; }
+      .filter-bar {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .filter-bar::-webkit-scrollbar { display: none; }
+      .filter-btn { flex-shrink: 0; }
+      .cmd-backdrop { padding: 16px 12px; }
+    }
+
+    @media (max-width: 480px) {
+      .topbar-inner,
+      .telemetry-inner,
+      .container {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+      .topbar-inner { height: 54px; gap: 12px; }
+      .telemetry-inner { font-size: 10.5px; gap: 8px; }
+      .telemetry-left { gap: 8px; min-width: 0; }
+      .telemetry-sec {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .hero-eyebrow { font-size: 11px; line-height: 1.45; }
+      .hero-eyebrow::before { width: 12px; flex-shrink: 0; }
+      .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+      .hero-actions .btn { height: 42px; padding: 0 12px; font-size: 13px; }
+      .hero-actions .btn:last-child { grid-column: 1 / -1; }
+      .dossier { padding: 18px 16px; }
+      .dossier-row { gap: 10px; }
+      .dossier-label { font-size: 11px; }
+      .dossier-val { font-size: 12px; }
+      .project-card { padding: 18px 16px; }
+      footer { flex-direction: column; align-items: flex-start; gap: 10px; }
     }
 
     /* Respect Reduced Motion */
@@ -982,8 +1025,8 @@
         <div class="telemetry-right">
           <span class="telemetry-hide-sm">SCROLL <strong id="scroll-pct" style="color:var(--text-primary);font-weight:500;">00%</strong></span>
           <button class="cmd-trigger" type="button" onclick="openCmdPalette()" title="Open Command Palette">
-            <span>CMD</span>
-            <span style="color:var(--gold);">Ctrl+K</span>
+            <span class="cmd-label-desktop">CMD <span style="color:var(--gold);">Ctrl+K</span></span>
+            <span class="cmd-label-mobile" style="color:var(--gold);">MENU ☰</span>
           </button>
         </div>
       </div>
